@@ -1,0 +1,53 @@
+{
+    "name": "coquibot/coqui-toolkit-backstory-formats",
+    "description": "Backstory extractors for dependency-heavy formats: Word (.docx/.docm), PDF (.pdf), and HTML (.html/.htm).",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "phpoffice/phpword": "^1.0",
+        "smalot/pdfparser": "^2.0",
+        "league/html-to-markdown": "^5.1"
+    },
+    "require-dev": {
+        "coquibot/coqui": "@dev",
+        "pestphp/pest": "^4.0",
+        "phpstan/phpstan": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "CoquiBot\\Toolkits\\BackstoryFormats\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "CoquiBot\\Toolkits\\BackstoryFormats\\Tests\\": "tests/"
+        }
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../coqui",
+            "options": { "symlink": true }
+        }
+    ],
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "php-agents": {
+            "backstoryExtractors": [
+                "CoquiBot\\Toolkits\\BackstoryFormats\\DocxExtractor",
+                "CoquiBot\\Toolkits\\BackstoryFormats\\PdfExtractor",
+                "CoquiBot\\Toolkits\\BackstoryFormats\\HtmlExtractor"
+            ],
+            "description": "Backstory extractors for Word, PDF, and HTML (carries phpoffice/phpword, smalot/pdfparser, league/html-to-markdown)."
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
