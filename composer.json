@@ -10,7 +10,6 @@
         "league/html-to-markdown": "^5.1"
     },
     "require-dev": {
-        "coquibot/coqui": "@dev",
         "pestphp/pest": "^4.0",
         "phpstan/phpstan": "^2.0"
     },
@@ -22,15 +21,11 @@
     "autoload-dev": {
         "psr-4": {
             "CoquiBot\\Toolkits\\BackstoryFormats\\Tests\\": "tests/"
-        }
+        },
+        "files": [
+            "stubs/coqui_backstory_contracts.php"
+        ]
     },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../coqui",
-            "options": { "symlink": true }
-        }
-    ],
     "config": {
         "optimize-autoloader": true,
         "sort-packages": true,
@@ -47,7 +42,5 @@
             ],
             "description": "Backstory extractors for Word, PDF, and HTML (carries phpoffice/phpword, smalot/pdfparser, league/html-to-markdown)."
         }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true
+    }
 }
