@@ -3,6 +3,7 @@
     "description": "Backstory extractors for dependency-heavy formats: Word (.docx/.docm), PDF (.pdf), and HTML (.html/.htm).",
     "type": "library",
     "license": "MIT",
+    "abandoned": "coquibot/coqui-toolkit-backstory",
     "require": {
         "php": "^8.4",
         "phpoffice/phpword": "^1.0",
